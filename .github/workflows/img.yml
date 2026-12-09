@@ -1,0 +1,13 @@
+on:
+  workflow_dispatch:
+    inputs:
+      url:
+        required: true
+jobs:
+  get:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - uses: actions/checkout@v4
+      - run: curl -L "${{ github.event.inputs.url }}" -o pic.jpg && git config user.name bot && git config user.email bot@noreply.com && git add pic.jpg && git commit -m "pic" && git push
